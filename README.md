@@ -1,1 +1,58 @@
-# ESP32-Smart-Energy-Monitor
+# ESP32 Smart Energy Monitor
+
+Measure a small 5 V DC load with an INA219, view it on an OLED or phone, and export a session for analysis. Designed as an ECE bench project. Hardware verification is pending.
+
+## Try it without a board
+
+Download the repository ZIP, extract it and open [dashboard.html](dashboard.html) directly in a modern browser. The **Simulated data** label identifies the generated signal. Lower the alert threshold to 0.05 W to trigger a warning. Change the price per kWh, select a history window and export CSV. No cloud account or home Wi-Fi credentials are needed.
+
+## Hardware and wiring
+
+![Low-voltage wiring diagram](wiring.svg)
+
+Use a classic ESP32 DevKit (WROOM-32), USB data cable, INA219 breakout with R100 shunt, optional 3.3 V compatible 128×64 SSD1306 I²C module, breadboard and wires. For the test load use a 150 Ω, 0.5 W resistor and a separate regulated 5 V bench supply limited to 50 mA. Switch power off before wiring. Keep the 5 V load circuit away from the ESP32 logic rail. Never connect to AC mains or household wiring.
+
+| ESP32 or source | Destination |
+|---|---|
+| 3V3 | INA219 VCC and OLED VCC |
+| GND | Both module grounds, supply negative and resistor end B |
+| GPIO21 | Both SDA pins |
+| GPIO22 | Both SCL pins |
+| 5 V supply positive | INA219 VIN+ |
+| INA219 VIN− | Resistor end A |
+
+Use I²C pull-ups to 3.3 V only. The dashed lines in the diagram represent parallel connections on the breadboard. The INA219 senses current in series with the load.
+
+## Flash and connect
+
+1. Install Arduino IDE, the esp32 board package by Espressif Systems, Adafruit SSD1306, Adafruit GFX and Adafruit BusIO. The INA219 driver here reads registers directly.
+2. Open [Monitor.ino](Monitor/Monitor.ino) with the two headers in the same directory. Select ESP32 Dev Module and the USB serial port. Verify and upload.
+3. Open Serial Monitor at 115200 baud and press EN. The board prints a fresh Wi-Fi password on each boot. Keep that line private. Connect the phone to Current-ESP32, stay connected without internet and visit the printed HTTP address, typically http://192.168.4.1/ .
+4. Confirm the **Live · ESP32** indicator. Enable the current-limited test supply. A nominal 5 V across 150 Ω gives about 33.3 mA and 0.167 W. Compare against a reference meter. Disable power before changing connections.
+
+## How the readings work
+
+The sensor runs in its power-on continuous conversion mode at 0x40. Register 2 shifted right by three gives the load voltage in 4 mV steps. Register 1 is signed, with 10 µV per count. Dividing shunt voltage by 0.100 Ω gives amperes. A different shunt needs a conversion change in [meter.h](Monitor/meter.h).
+
+Power = load volts × amperes. Each valid interval adds watts × elapsed milliseconds / 3,600,000 to Wh. Reverse current, invalid reads, overflow flags and voltages above 5.5 V invalidate the sample. Gaps over three seconds are skipped. The device cannot protect a load from a fault. A zero load voltage can be a valid measurement.
+
+The ESP32 tracks energy since boot and serves JSON from /api. The browser polls approximately once a second and retains the latest 3,600 samples in memory. The plot uses sample order. Offline gaps can be identified in the exported timestamps. The device also streams serial CSV independently. A reboot clears device totals. Reloading the page clears browser history. Export before closing. There is no remote storage or background phone notification.
+
+Estimated rupees = Wh × tariff / 1000. ₹8/kWh is an editable example. This covers only the DC load and excludes power supply losses, the ESP32, slab rates, taxes and fees. Alert limits are visual only.
+
+## Verification and development
+
+Run from the repository root with a C++11 compiler, Node.js 18+ and Python 3.
+
+~~~sh
+g++ -std=c++11 test_meter.cpp -o test_meter
+./test_meter
+node test_dashboard.cjs
+python analyze.py demo-output.csv
+~~~
+
+The meter test covers 5 V × 100 mA for one hour (0.5 Wh), interrupted samples, timer wrap, reverse current, excess voltage and overflow. The Node test uses a mock DOM and API to check demo data, warning, CSV export, live values, cost and offline handling. These checks passed locally. Actual browser rendering, firmware compilation, Wi-Fi, OLED and sensor accuracy still need verification.
+
+After editing dashboard.html run **python pack.py** to refresh the embedded page before uploading. Use [the bench checklist](BENCH.md) to record results.
+
+[INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf) · [Breakout pinout](https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts) · [ESP32 Arduino Wi-Fi](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html)

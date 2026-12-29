@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 570" width="920" height="570" font-family="sans-serif" fill="#153941">
+<title>5 V DC load and 3.3 V I2C bus wiring</title>
+<rect width="920" height="570" rx="18" fill="#f3f8f6"/>
+<text x="36" y="43" font-size="24" font-weight="bold">Current / ESP32 • low-voltage test circuit</text>
+<g stroke="#aac6bc" fill="white" stroke-width="2">
+<rect x="35" y="84" width="225" height="238" rx="12"/>
+<rect x="355" y="84" width="220" height="238" rx="12"/>
+<rect x="670" y="84" width="215" height="238" rx="12"/>
+<rect x="35" y="395" width="225" height="105" rx="12"/>
+<rect x="670" y="395" width="215" height="105" rx="12"/>
+</g>
+<g font-size="18" text-anchor="middle" font-weight="bold">
+<text x="148" y="116">ESP32 DevKit</text><text x="465" y="116">INA219 • 0x40</text><text x="777" y="116">SSD1306 • 0x3C</text>
+<text x="148" y="425">5 V DC supply</text><text x="777" y="425">150 Ω • 0.5 W</text>
+</g>
+<g font-size="16" text-anchor="end">
+<text x="248" y="156">3V3</text><text x="248" y="192">GND</text><text x="248" y="228">GPIO21</text><text x="248" y="264">GPIO22</text>
+<text x="248" y="457">+</text><text x="248" y="489">−</text></g>
+<g font-size="16">
+<text x="52" y="301">USB power</text>
+<text x="370" y="156">VCC</text><text x="370" y="192">GND</text><text x="370" y="228">SDA</text><text x="370" y="264">SCL</text>
+<text x="685" y="156">VCC</text><text x="685" y="192">GND</text><text x="685" y="228">SDA</text><text x="685" y="264">SCL</text>
+<text x="375" y="305">VIN+</text><text x="492" y="305">VIN−</text>
+<text x="685" y="457">A</text><text x="685" y="489">B</text></g>
+<g fill="none" stroke-width="3">
+<path stroke="#cb5145" d="M260 150H355 M575 150H670 M260 451H395V322 M512 322V451H670"/>
+<path stroke="#354656" d="M260 186H355 M575 186H670 M260 483H670 M306 483V186"/>
+<path stroke="#008a77" d="M260 222H355 M575 222H670"/>
+<path stroke="#4769ae" d="M260 258H355 M575 258H670"/>
+<path stroke="#cb5145" stroke-dasharray="5 4" d="M425 150H575"/>
+<path stroke="#354656" stroke-dasharray="5 4" d="M425 186H575"/>
+<path stroke="#008a77" stroke-dasharray="5 4" d="M425 222H575"/>
+<path stroke="#4769ae" stroke-dasharray="5 4" d="M425 258H575"/>
+</g>
+<g fill="#354656"><circle cx="306" cy="186" r="5"/><circle cx="306" cy="483" r="5"/></g>
+<text x="36" y="542" font-size="16">Dots mark junctions. Dashed lines indicate shared bus connections. Never connect mains AC.</text></svg>
