@@ -75,6 +75,8 @@ Estimated rupees = Wh × tariff / 1000. ₹8/kWh is an editable example. This co
 
 ## Verification and development
 
+[Arduino CLI build #1 passed](https://github.com/rohitb-tech/ESP32-Smart-Energy-Monitor/actions/runs/52598747981) for `esp32:esp32:esp32` with ESP32 core 4.0.0. The compiled sketch used 1,034,929 bytes of program storage (78%). Global variables used 52,104 bytes of RAM (15%). Runtime memory use and physical measurements remain unverified.
+
 Run from the repository root with a C++11 compiler, Node.js 18+ and Python 3.
 
 ~~~sh
