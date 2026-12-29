@@ -2,7 +2,13 @@
 
 A software prototype for monitoring a 5 V DC load with an ESP32 and INA219 current sensor. The browser demo uses simulated readings to plot power over time, track energy use, estimate cost and flag high power. Export readings as CSV and compare two sessions in a Python-generated PDF report.
 
-The firmware targets a local Wi-Fi dashboard and an optional OLED display. ESP32 compilation and physical sensor testing are pending.
+The firmware targets a local Wi-Fi dashboard and an optional OLED display. The [build workflow](.github/workflows/esp32.yml) compiles the sketch for ESP32 Dev Module on changes to the Monitor folder. Physical sensor testing is pending.
+
+[Watch or download the 24-second demo](media/ESP32-Demo.mp4) · [ESP32 build log](https://github.com/rohitb-tech/ESP32-Smart-Energy-Monitor/actions/runs/52598747981) · [Bench checklist](BENCH.md)
+
+![Dashboard showing a simulated 0.107 W load, power trace, alert setting and CSV export](media/dashboard.jpg)
+
+The video opens with a dashboard snapshot, then replays the separate 82-sample simulation at accelerated speed. A 94-second session used an estimated 3.6975 mWh. All displayed readings are simulated.
 
 ## Demo results and PDF report
 
@@ -78,7 +84,7 @@ node test_dashboard.cjs
 python analyze.py demo-output.csv
 ~~~
 
-The meter test covers 5 V × 100 mA for one hour (0.5 Wh), interrupted samples, timer wrap, reverse current, excess voltage and overflow. The Node test uses a mock DOM and API to check demo data, warning, CSV export, live values, cost and offline handling. These checks passed locally. Actual browser rendering, firmware compilation, Wi-Fi, OLED and sensor accuracy still need verification.
+The meter test covers 5 V × 100 mA for one hour (0.5 Wh), interrupted samples, timer wrap, reverse current, excess voltage and overflow. The Node test uses a mock DOM and API to check demo data, warning, CSV export, live values, cost and offline handling. These checks passed locally. The screenshot shows the offline browser demo. Device Wi-Fi, OLED output and sensor accuracy still need bench verification.
 
 After editing dashboard.html run **python pack.py** to refresh the embedded page before uploading. Use [the bench checklist](BENCH.md) to record results.
 
