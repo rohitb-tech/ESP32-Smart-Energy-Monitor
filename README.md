@@ -1,6 +1,8 @@
 # ESP32 Smart Energy Monitor
 
-Measure a small 5 V DC load with an INA219, view it on an OLED or phone, and export a session for analysis. Designed as an ECE bench project. Hardware verification is pending.
+A software prototype for monitoring a 5 V DC load with an ESP32 and INA219 current sensor. The browser demo uses simulated readings to plot power over time, track energy use, estimate cost and flag high power. Export readings as CSV and compare two sessions in a Python-generated PDF report.
+
+The firmware targets a local Wi-Fi dashboard and an optional OLED display. ESP32 compilation and physical sensor testing are pending.
 
 ## Demo results and PDF report
 
