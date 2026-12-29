@@ -2,6 +2,31 @@
 
 Measure a small 5 V DC load with an INA219, view it on an OLED or phone, and export a session for analysis. Designed as an ECE bench project. Hardware verification is pending.
 
+## Demo results and PDF report
+
+[View the three-page report](Energy-Report.pdf) · [Python report generator](energy_report.py) · [Hardware checklist](BENCH.md)
+
+| Simulated capture | Samples | Sample mean | Peak | Energy change |
+|---|---:|---:|---:|---:|
+| 94 seconds | 82 | 0.14217 W | 0.22564 W | 3.6975 mWh |
+| 600 seconds | 192 | 0.14344 W | 0.22559 W | 24.5256 mWh |
+
+The longer session has seven sampling intervals above two seconds. They account for 62.9% of its estimated energy. The demo uses the power at the end of each interval for that entire interval. Long gaps therefore make the result less reliable. Shading marks those gaps in the voltage, current, power and energy plots.
+
+### Generate a fresh report on Windows
+
+Extract the repository ZIP. From the folder containing `energy_report.py`, open CMD. Export two separate demo sessions from the dashboard to Downloads using the default filenames. Reload the dashboard between sessions. Run these commands to generate a new PDF in Downloads, keeping the repository copy intact.
+
+```cmd
+python -m pip install -r requirements.txt
+set "REPORT_SCRIPT=%CD%\energy_report.py"
+cd /d "%USERPROFILE%\Downloads"
+python "%REPORT_SCRIPT%"
+start "" "Energy-Report.pdf"
+```
+
+The script selects the two highest timestamped `current-*.csv` names in the working directory. Move any previous Energy-Report.pdf you want to keep before running. To specify two inputs, append their quoted paths to the Python command. Use original dashboard demo exports without spreadsheet edits. For a single file, run `python analyze.py data.csv` from the repository root. The paired report excludes device recordings.
+
 ## Try it without a board
 
 Download the repository ZIP, extract it and open [dashboard.html](dashboard.html) directly in a modern browser. The **Simulated data** label identifies the generated signal. Lower the alert threshold to 0.05 W to trigger a warning. Change the price per kWh, select a history window and export CSV. No cloud account or home Wi-Fi credentials are needed.
